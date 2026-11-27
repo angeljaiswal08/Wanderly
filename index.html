@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WANDERLY — Your Journey, Your Story.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar no-print" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Wanderly Home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">WANDERLY</span>
+          <span class="brand-tagline">Your Journey, Your Story.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#explore" class="nav-link">Explore Destinations</a>
+        <a href="#planner" class="nav-link">Plan a Trip</a>
+        <a href="#my-trips" class="nav-link">My Trips <span id="navTripCount" class="nav-badge">0</span></a>
+        <a href="#budget" class="nav-link">Budget</a>
+        <a href="#storage" class="nav-link">Storage</a>
+        <a href="#about" class="nav-link">About</a>
+        <button type="button" id="navSearchBtn" class="icon-btn" aria-label="Focus destination search" title="Search Destinations">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero no-print">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-pill">Curated Global Travel Engine &bull; <strong id="heroTotalCount">500</strong> Destinations</span>
+        <h1 class="hero-title">Your Next Adventure Starts Here.</h1>
+        <p class="hero-subtitle">Discover amazing destinations, organize your journey and create unforgettable travel memories.</p>
+
+        <div class="hero-search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="heroSearchInput" placeholder="Where do you want to go? (e.g., Kyoto, Jaipur, Paris...)" aria-label="Hero destination search" />
+          <button type="button" id="heroSearchBtn" class="btn btn-accent">Search</button>
+        </div>
+
+        <div id="recentSearchesBar" class="recent-searches hidden">
+          <span class="recent-label">Recent searches:</span>
+          <div id="recentSearchesList" class="recent-chips"></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#planner" class="btn btn-primary btn-lg">Plan My Trip</a>
+          <a href="#explore" class="btn btn-outline-light btn-lg">Explore Destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Personalization Strip: Favorites & Recently Viewed -->
+    <section id="personalShelf" class="section-shelf no-print hidden">
+      <div class="container">
+        <div class="shelf-grid">
+          <div id="favoritesShelf" class="shelf-box hidden">
+            <div class="shelf-header">
+              <h3>Saved Favorites</h3>
+              <button type="button" id="clearFavoritesBtn" class="btn-text">Clear</button>
+            </div>
+            <div id="favoritesList" class="mini-card-row"></div>
+          </div>
+          <div id="recentlyViewedShelf" class="shelf-box hidden">
+            <div class="shelf-header">
+              <h3>Recently Viewed</h3>
+            </div>
+            <div id="recentlyViewedList" class="mini-card-row"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Destinations Section -->
+    <section id="explore" class="section section-cream no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Global Directory</span>
+            <h2 class="section-title">Explore <span id="dbTotalBadge">500</span> Curated Destinations</h2>
+            <p class="section-desc">Filter across 200 Indian cities, 200 Asian gems, and 100 iconic destinations worldwide.</p>
+          </div>
+          <div id="dbStatusPill" class="status-pill">Initializing Database...</div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="filter-panel">
+          <div class="search-bar-wrapper">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="exploreSearchInput" placeholder="Search 500+ cities and countries..." aria-label="Search 500+ cities and countries" />
+            <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm">Reset Filters</button>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Region:</span>
+            <div class="chip-group" id="regionFilters" role="group" aria-label="Filter by region">
+              <button type="button" class="filter-chip active" data-region="All">All Destinations</button>
+              <button type="button" class="filter-chip" data-region="India">India (200)</button>
+              <button type="button" class="filter-chip" data-region="Asia">Asia (200)</button>
+              <button type="button" class="filter-chip" data-region="Europe">Europe</button>
+              <button type="button" class="filter-chip" data-region="North America">North America</button>
+              <button type="button" class="filter-chip" data-region="South America">South America</button>
+              <button type="button" class="filter-chip" data-region="Africa">Africa</button>
+              <button type="button" class="filter-chip" data-region="Oceania">Oceania</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Category:</span>
+            <div class="chip-group" id="categoryFilters" role="group" aria-label="Filter by travel category">
+              <button type="button" class="filter-chip active" data-category="All">All Styles</button>
+              <button type="button" class="filter-chip" data-category="Adventure">Adventure</button>
+              <button type="button" class="filter-chip" data-category="Beach">Beach</button>
+              <button type="button" class="filter-chip" data-category="Nature">Nature</button>
+              <button type="button" class="filter-chip" data-category="Historical">Historical</button>
+              <button type="button" class="filter-chip" data-category="Shopping">Shopping</button>
+              <button type="button" class="filter-chip" data-category="Food">Food</button>
+              <button type="button" class="filter-chip" data-category="Relaxation">Relaxation</button>
+              <button type="button" class="filter-chip" data-category="Culture">Culture</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Meta Bar -->
+        <div class="results-meta">
+          <p id="resultsSummary">Showing 1–20 of 500 destinations</p>
+          <p id="pageSummary">Page 1 of 25</p>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="exploreLoader" class="loader-box">
+          <div class="spinner"></div>
+          <p>Loading destinations from IndexedDB...</p>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div id="destinationsGrid" class="destinations-grid"></div>
+
+        <!-- Empty State -->
+        <div id="exploreEmptyState" class="empty-state hidden">
+          <h3>No destinations matched your criteria</h3>
+          <p>Try clearing a category filter or searching with a broader city or country name.</p>
+          <button type="button" id="emptyResetBtn" class="btn btn-primary">Show All 500 Destinations</button>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="paginationControls" class="pagination-bar">
+          <button type="button" id="prevPageBtn" class="btn btn-outline" disabled>&larr; Previous</button>
+          <div id="pageNumbers" class="page-numbers"></div>
+          <button type="button" id="nextPageBtn" class="btn btn-outline">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trip Planner & Automatic Itinerary Generator -->
+    <section id="planner" class="section">
+      <div class="container">
+        <div class="section-header no-print">
+          <div>
+            <span class="eyebrow">Smart Itinerary Engine</span>
+            <h2 class="section-title">Plan a Trip</h2>
+            <p class="section-desc">Configure your destination, dates, and travel style to generate an editable day-by-day schedule.</p>
+          </div>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Trip Configuration Form -->
+          <form id="tripPlannerForm" class="card planner-form no-print" novalidate>
+            <h3 class="card-heading">Trip Details</h3>
+            <input type="hidden" id="editingTripId" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planDestination">Destination City *</label>
+                <input type="text" id="planDestination" list="cityDatalist" placeholder="e.g., Kyoto or Jaipur" required />
+                <datalist id="cityDatalist"></datalist>
+              </div>
+              <div class="form-group">
+                <label for="planCountry">Country *</label>
+                <input type="text" id="planCountry" placeholder="e.g., Japan or India" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planStartDate">Starting Date *</label>
+                <input type="date" id="planStartDate" required />
+              </div>
+              <div class="form-group">
+                <label for="planEndDate">Ending Date *</label>
+                <input type="date" id="planEndDate" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planTravelers">Number of Travelers *</label>
+                <input type="number" id="planTravelers" min="1" max="50" value="2" required />
+              </div>
+              <div class="form-group">
+                <label for="planTravelStyle">Travel Style</label>
+                <select id="planTravelStyle">
+                  <option value="Culture">Culture</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Relaxation">Relaxation</option>
+                  <option value="Food">Food</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Nature">Nature</option>
+                  <option value="Family">Family</option>
+                  <option value="Romantic">Romantic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planBudget">Total Estimated Budget *</label>
+                <input type="number" id="planBudget" min="0" step="10" value="1500" required />
+              </div>
+              <div class="form-group">
+                <label for="planCurrency">Currency</label>
+                <select id="planCurrency">
+                  <option value="USD">USD ($)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AED">AED (د.إ)</option>
+                  <option value="SGD">SGD (S$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="plannerFormError" class="form-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block">Generate My Itinerary</button>
+              <button type="button" id="resetPlannerBtn" class="btn btn-ghost btn-block">Clear Form</button>
+            </div>
+          </form>
+
+          <!-- Generated / Active Itinerary Workspace (Printable Area) -->
+          <div id="itineraryWorkspace" class="itinerary-workspace">
+            <div id="itineraryEmpty" class="card empty-state">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+              </svg>
+              <h3>Your Custom Itinerary Will Appear Here</h3>
+              <p>Select any city from Explore Destinations or fill out the trip form to generate a day-by-day schedule.</p>
+            </div>
+
+            <div id="itineraryContent" class="hidden">
+              <!-- Print-Only Brand Header -->
+              <div class="print-only-header">
+                <h1>WANDERLY — Travel Itinerary</h1>
+                <p>Your Journey, Your Story.</p>
+              </div>
+
+              <!-- Itinerary Summary Header -->
+              <div class="card itinerary-header-card">
+                <div class="itinerary-title-row">
+                  <div>
+                    <span class="eyebrow" id="itinStyleBadge">Culture Trip</span>
+                    <h3 id="itinHeading" class="itin-main-title">Kyoto, Japan</h3>
+                    <p id="itinMeta" class="itin-meta">2026-12-01 to 2026-12-04 &bull; 4 Days &bull; 2 Travelers</p>
+                  </div>
+                  <div class="itin-toolbar no-print">
+                    <button type="button" id="saveTripBtn" class="btn btn-primary">Save Trip to IndexedDB</button>
+                    <button type="button" id="printItineraryBtn" class="btn btn-outline">Print / Save PDF</button>
+                  </div>
+                </div>
+                <p class="disclaimer-banner">
+                  <strong>Planning Note:</strong> Generated activities and estimated costs are planning suggestions only, not confirmed reservations or live bookings.
+                </p>
+              </div>
+
+              <!-- Day-by-Day Cards Container -->
+              <div id="itineraryDaysContainer" class="days-container"></div>
+
+              <!-- Print-Only Budget Summary -->
+              <div id="printBudgetSummary" class="print-only-budget card">
+                <h4>Budget Overview</h4>
+                <p id="printBudgetText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Budget Calculator Section -->
+    <section id="budget" class="section section-cream no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Expense Tracker</span>
+            <h2 class="section-title">Travel Budget Calculator</h2>
+            <p class="section-desc">Track estimated versus actual expenses across six core travel categories for your active trip.</p>
+          </div>
+          <div class="budget-trip-selector">
+            <label for="budgetTripSelect">Active Trip:</label>
+            <select id="budgetTripSelect">
+              <option value="current">Current Workspace Trip</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="budget-grid">
+          <!-- Budget Overview & Progress -->
+          <div class="card budget-summary-card">
+            <h3>Financial Overview</h3>
+            <div class="budget-controls-row">
+              <div class="form-group">
+                <label for="budgetTargetInput">Target Budget</label>
+                <input type="number" id="budgetTargetInput" min="0" step="10" value="1500" />
+              </div>
+              <div class="form-group">
+                <label for="budgetCurrencySelect">Currency</label>
+                <select id="budgetCurrencySelect">
+                  <option value="USD">USD ($)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AED">AED (د.إ)</option>
+                  <option value="SGD">SGD (S$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="budget-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Estimated Budget</span>
+                <strong id="metricEstimated" class="metric-value">$1,500.00</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Actual Spending</span>
+                <strong id="metricSpent" class="metric-value">$0.00</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Remaining</span>
+                <strong id="metricRemaining" class="metric-value text-green">$1,500.00</strong>
+              </div>
+            </div>
+
+            <div class="progress-wrapper">
+              <div class="progress-labels">
+                <span>Budget Utilization</span>
+                <span id="budgetPercentText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="budgetProgressBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="budgetWarningBanner" class="warning-banner hidden" role="alert">
+              Warning: Your actual expenses exceed your estimated travel budget!
+            </div>
+
+            <div id="categoryBreakdownList" class="category-breakdown"></div>
+          </div>
+
+          <!-- Add Expense Form & Expense Log -->
+          <div class="card budget-expenses-card">
+            <h3>Log New Expense</h3>
+            <form id="addExpenseForm" class="expense-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expenseCategory">Category</label>
+                  <select id="expenseCategory" required>
+                    <option value="Accommodation">Accommodation</option>
+                    <option value="Food">Food</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Activities">Activities</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Other">Other expenses</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="expenseAmount">Amount</label>
+                  <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="0.00" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expenseDesc">Description</label>
+                  <input type="text" id="expenseDesc" placeholder="e.g., Boutique hotel 3 nights" required />
+                </div>
+                <div class="form-group">
+                  <label for="expenseDate">Date</label>
+                  <input type="date" id="expenseDate" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+
+            <h4 class="sub-heading">Recorded Expenses</h4>
+            <div id="expensesListContainer" class="expenses-list">
+              <p class="muted-text">No expenses logged for this trip yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Trips Dashboard -->
+    <section id="my-trips" class="section no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Saved Journeys</span>
+            <h2 class="section-title">My Trips Dashboard</h2>
+            <p class="section-desc">All saved trips, day-by-day itineraries, and budgets stored locally in IndexedDB.</p>
+          </div>
+          <a href="#planner" class="btn btn-primary">+ Create New Trip</a>
+        </div>
+
+        <div id="savedTripsEmpty" class="card empty-state">
+          <h3>No Saved Trips Yet</h3>
+          <p>Plan a trip above and click <strong>Save Trip to IndexedDB</strong> to keep your itinerary across browser sessions.</p>
+        </div>
+
+        <div id="savedTripsGrid" class="trips-grid"></div>
+      </div>
+    </section>
+
+    <!-- Travel Inspiration Section -->
+    <section class="section section-cream no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Collections</span>
+            <h2 class="section-title">Travel Inspiration</h2>
+            <p class="section-desc">Jump straight into popular regional and thematic collections.</p>
+          </div>
+        </div>
+        <div class="inspiration-grid">
+          <article class="inspiration-card" data-preset-region="India" data-preset-cat="Historical">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80" alt="Taj Mahal at sunrise in Agra, India" loading="lazy" />
+            <div class="inspiration-overlay">
+              <span class="badge-gold">Heritage &amp; Architecture</span>
+              <h3>Royal India Trails</h3>
+              <p>Explore Jaipur, Agra, Varanasi, and Udaipur.</p>
+              <button type="button" class="btn btn-sm btn-outline-light">Filter Collection</button>
+            </div>
+          </article>
+          <article class="inspiration-card" data-preset-region="Asia" data-preset-cat="Culture">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Traditional pagoda in Kyoto, Japan" loading="lazy" />
+            <div class="inspiration-overlay">
+              <span class="badge-gold">East &amp; Southeast Asia</span>
+              <h3>Timeless Asian Capitals</h3>
+              <p>Discover Kyoto, Seoul, Hanoi, and Bangkok.</p>
+              <button type="button" class="btn btn-sm btn-outline-light">Filter Collection</button>
+            </div>
+          </article>
+          <article class="inspiration-card" data-preset-region="Europe" data-preset-cat="Food">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Paris skyline with Eiffel Tower at dusk" loading="lazy" />
+            <div class="inspiration-overlay">
+              <span class="badge-gold">European Classics</span>
+              <h3>Art, Cafés &amp; Coastlines</h3>
+              <p>Wander Paris, Rome, Barcelona, and Lisbon.</p>
+              <button type="button" class="btn btn-sm btn-outline-light">Filter Collection</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Wanderly & About Section -->
+    <section id="about" class="section no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Built for Modern Explorers</span>
+            <h2 class="section-title">Why Choose Wanderly</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="card feature-card">
+            <div class="feature-icon">500</div>
+            <h3>Verified Global Database</h3>
+            <p>Browse 200 Indian cities, 200 Asian destinations, and 100 international landmarks with zero clutter.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">DB</div>
+            <h3>Offline-First IndexedDB</h3>
+            <p>Your trips, schedules, and expenses stay stored directly in your browser's IndexedDB database with instant access.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">PDF</div>
+            <h3>One-Click Print &amp; Backup</h3>
+            <p>Export clean, print-ready PDF itineraries or download full JSON backups of your travel plans anytime.</p>
+          </div>
+        </div>
+
+        <div class="about-contact-grid">
+          <div class="card">
+            <h3>About WANDERLY</h3>
+            <p><strong>WANDERLY — "Your Journey, Your Story."</strong> is a lightweight, privacy-respecting travel itinerary planner engineered with pure HTML5, CSS3, Vanilla JavaScript, and browser-native IndexedDB.</p>
+            <p>No account registration, cloud lock-in, or external tracking is required—your travel plans stay right on your device.</p>
+          </div>
+          <div class="card" id="contact">
+            <h3>Contact &amp; Feedback</h3>
+            <form id="contactForm" class="contact-form">
+              <div class="form-group">
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" placeholder="Aarav Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message or Destination Suggestion</label>
+                <textarea id="contactMessage" rows="3" placeholder="Tell us what destination you'd love to explore..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Feedback</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storage Management & Backup Dashboard -->
+    <section id="storage" class="section section-cream no-print">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Data &amp; Portability</span>
+            <h2 class="section-title">Storage Management &amp; Backup</h2>
+            <p class="section-desc">Inspect your local IndexedDB stores, export JSON backups, or restore saved trips.</p>
+          </div>
+        </div>
+
+        <div class="storage-notice">
+          <strong>Privacy &amp; Browser Storage Notice:</strong> Wanderly uses browser-local <code>IndexedDB</code> (<code>WanderlyDB</code>) and <code>localStorage</code>—not cloud storage. Clearing your browser site data will erase saved trips unless you export a JSON backup file below.
+        </div>
+
+        <div class="storage-stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Destinations Store</span>
+            <strong id="statDestinations" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Saved Trips</span>
+            <strong id="statTrips" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Itinerary Days</span>
+            <strong id="statItineraries" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Logged Expenses</span>
+            <strong id="statExpenses" class="stat-num">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Database Status</span>
+            <strong id="statDbHealth" class="stat-num text-green">Ready</strong>
+          </div>
+        </div>
+
+        <div class="card storage-actions-card">
+          <h3>Backup, Restore &amp; Reset</h3>
+          <div class="storage-btn-group">
+            <button type="button" id="exportBackupBtn" class="btn btn-primary">Export Backup (JSON)</button>
+            <label for="importBackupInput" class="btn btn-outline file-upload-btn">
+              Import Backup (JSON)
+              <input type="file" id="importBackupInput" accept=".json,application/json" class="sr-only" />
+            </label>
+            <button type="button" id="clearDataBtn" class="btn btn-danger">Clear Saved Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Details Modal -->
+  <div id="destinationModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modalCityTitle">
+    <div class="modal-dialog">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-hero">
+        <img id="modalImage" src="" alt="" />
+        <button type="button" id="modalFavoriteBtn" class="fav-toggle-btn" aria-label="Save to favorites">&#9825; Favorite</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-top">
+          <span id="modalRegionBadge" class="badge-green">India</span>
+          <span id="modalDurationBadge" class="badge-muted">3–4 Days</span>
+        </div>
+        <h2 id="modalCityTitle">City, Country</h2>
+        <p id="modalDescription" class="modal-desc"></p>
+
+        <div class="modal-columns">
+          <div>
+            <h4>Popular Attractions</h4>
+            <ul id="modalAttractionsList" class="styled-list"></ul>
+          </div>
+          <div>
+            <h4>Suggested Activities</h4>
+            <ul id="modalActivitiesList" class="styled-list"></ul>
+          </div>
+        </div>
+
+        <div id="modalCategories" class="modal-tags"></div>
+
+        <div class="modal-footer">
+          <button type="button" id="modalPlanTripBtn" class="btn btn-primary btn-lg">Plan This Trip</button>
+          <button type="button" id="modalCloseFooterBtn" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Activity Modal -->
+  <div id="activityModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+    <div class="modal-dialog modal-sm">
+      <button type="button" id="closeActivityModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <h3 id="activityModalTitle">Edit Activity</h3>
+        <form id="activityEditForm">
+          <input type="hidden" id="actDayIndex" />
+          <input type="hidden" id="actItemIndex" />
+          <div class="form-group">
+            <label for="actSlot">Time Slot</label>
+            <select id="actSlot">
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="actTime">Specific Time</label>
+            <input type="text" id="actTime" placeholder="e.g., 09:30 AM" required />
+          </div>
+          <div class="form-group">
+            <label for="actName">Activity Name</label>
+            <input type="text" id="actName" required />
+          </div>
+          <div class="form-group">
+            <label for="actDesc">Description</label>
+            <textarea id="actDesc" rows="2" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="actCost">Estimated Cost</label>
+              <input type="number" id="actCost" min="0" step="1" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="actCategory">Category</label>
+              <select id="actCategory">
+                <option value="Culture">Culture</option>
+                <option value="Historical">Historical</option>
+                <option value="Food">Food</option>
+                <option value="Nature">Nature</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Relaxation">Relaxation</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Save Activity</button>
+            <button type="button" id="cancelActivityModalBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WANDERLY</div>
+        <p class="footer-tagline">Your Journey, Your Story.</p>
+        <p class="footer-copy">A modern, offline-capable travel itinerary planner powered by IndexedDB.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#explore">Explore 500 Destinations</a></li>
+          <li><a href="#planner">Trip Itinerary Generator</a></li>
+          <li><a href="#budget">Budget Calculator</a></li>
+          <li><a href="#my-trips">My Saved Trips</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data &amp; Tools</h4>
+        <ul class="footer-links">
+          <li><a href="#storage">IndexedDB Storage Manager</a></li>
+          <li><a href="#storage">Export / Import JSON Backup</a></li>
+          <li><a href="#about">About Wanderly</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 WANDERLY. Built with Vanilla HTML5, CSS3, JavaScript &amp; IndexedDB.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: Load 500-city database first, then application logic -->
+  <script src="destinations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
